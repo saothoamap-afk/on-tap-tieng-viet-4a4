@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ÔN TẬP HỌC KÌ I – Lớp 4</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải Google Font Quicksand hỗ trợ tiếng Việt đẹp, thân thiện học sinh tiểu học -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tải Font Awesome cho biểu tượng -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Quicksand', 'sans-serif'],
+                    },
+                    colors: {
+                        skyLight: '#E0F2FE',
+                        skyMain: '#0EA5E9',
+                        sunYellow: '#FACC15',
+                        softOrange: '#FB923C',
+                        leafGreen: '#22C55E',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #e0f2fe 0%, #fef9c3 50%, #ffedd5 100%);
+            min-height: 100vh;
+        }
+        /* Hiệu ứng chuyển cảnh mượt mà */
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Tùy chỉnh thanh cuộn cho lưới câu hỏi trên mobile */
+        .custom-scroll::-webkit-scrollbar {
+            height: 6px;
+            width: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 999px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 999px;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-sky-200">
+
+    <!-- Khung chứa chính -->
+    <div id="app" class="max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-8">
+
+        <!-- ==================== GIAO DIỆN TRANG CHỦ ==================== -->
+        <section id="home-view" class="fade-in space-y-6">
+            <!-- Header Trang chủ -->
+            <header class="bg-white/90 backdrop-blur rounded-3xl p-6 sm:p-8 shadow-lg border-4 border-sky-200 text-center relative overflow-hidden">
+                <div class="absolute -top-6 -left-6 w-24 h-24 bg-yellow-300/40 rounded-full blur-xl"></div>
+                <div class="absolute -bottom-6 -right-6 w-28 h-28 bg-sky-300/40 rounded-full blur-xl"></div>
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-sky-400 to-blue-500 text-white text-3xl shadow-md mb-4">
+                    <i class="fa-solid fa-book-open-reader"></i>
+                </div>
+                <h1 class="text-2xl sm:text-4xl font-bold text-sky-700 tracking-tight leading-snug">
+                    ÔN TẬP HỌC KÌ I MÔN TIẾNG VIỆT – CÙNG LỚP 4A4!
+                </h1>
+                <p class="mt-3 text-base sm:text-xl font-semibold text-orange-500">
+                    <i class="fa-solid fa-sparkles mr-1"></i> Mỗi ngày một bước, em sẽ tự tin hơn!
+                </p>
+            </header>
+
+            <!-- Thẻ môn học chính (Subject Card) -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border-2 border-yellow-200">
+                <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                    <div class="flex items-start gap-4">
+                        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-orange-100 text-orange-500 flex items-center justify-center text-3xl sm:text-4xl shrink-0 border-2 border-orange-200">
+                            <i class="fa-solid fa-pen-nib"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-xl sm:text-2xl font-bold text-slate-800">Tiếng Việt – Lớp 4</h2>
+                            <p class="text-slate-600 font-medium mt-1">
+                                <i class="fa-solid fa-layer-group text-sky-500 mr-1"></i> Tổng số câu hỏi: <span class="font-bold text-sky-700">52 câu</span>
+                            </p>
+                            <!-- Thống kê mức độ -->
+                            <div class="flex flex-wrap gap-2 mt-3">
+                                <span class="px-3 py-1 rounded-full text-xs sm:text-sm font-bold bg-green-100 text-green-700 border border-green-200">
+                                    Mức 1: 24 câu
+                                </span>
+                                <span class="px-3 py-1 rounded-full text-xs sm:text-sm font-bold bg-yellow-100 text-yellow-700 border border-yellow-200">
+                                    Mức 2: 19 câu
+                                </span>
+                                <span class="px-3 py-1 rounded-full text-xs sm:text-sm font-bold bg-orange-100 text-orange-700 border border-orange-200">
+                                    Mức 3: 9 câu
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="startQuiz('all')" class="w-full md:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white font-bold text-lg shadow-lg hover:shadow-xl transform active:scale-95 transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-play"></i> Bắt đầu học
+                    </button>
+                </div>
+
+                <!-- Nội dung kiến thức ôn tập -->
+                <div class="mt-6 p-4 rounded-2xl bg-sky-50 border border-sky-100">
+                    <h3 class="font-bold text-sky-800 mb-2 text-sm sm:text-base">
+                        <i class="fa-solid fa-lightbulb text-yellow-500 mr-1"></i> Nội dung kiến thức ôn tập:
+                    </h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-white rounded-xl text-xs sm:text-sm font-semibold text-slate-700 shadow-sm">Biện pháp nhân hóa</span>
+                        <span class="px-3 py-1 bg-white rounded-xl text-xs sm:text-sm font-semibold text-slate-700 shadow-sm">Danh từ</span>
+                        <span class="px-3 py-1 bg-white rounded-xl text-xs sm:text-sm font-semibold text-slate-700 shadow-sm">Động từ</span>
+                        <span class="px-3 py-1 bg-white rounded-xl text-xs sm:text-sm font-semibold text-slate-700 shadow-sm">Tính từ</span>
+                        <span class="px-3 py-1 bg-white rounded-xl text-xs sm:text-sm font-semibold text-slate-700 shadow-sm">Dấu gạch ngang</span>
+                        <span class="px-3 py-1 bg-white rounded-xl text-xs sm:text-sm font-semibold text-slate-700 shadow-sm">MRVT các chủ điểm</span>
+                    </div>
+                </div>
+
+                <!-- Thanh tiến độ -->
+                <div class="mt-6">
+                    <div class="flex justify-between items-center mb-2 text-sm sm:text-base font-bold">
+                        <span class="text-slate-700">Tiến độ hoàn thành</span>
+                        <span id="home-progress-text" class="text-sky-600">0% (0/52 câu)</span>
+                    </div>
+                    <div class="w-full h-4 bg-slate-200 rounded-full overflow-hidden">
+                        <div id="home-progress-bar" class="h-full bg-gradient-to-r from-green-400 to-emerald-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Khu vực chức năng & thống kê -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Thống kê nắm vững / cần ôn lại -->
+                <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border-2 border-slate-100 flex flex-col justify-between gap-4">
+                    <h3 class="font-bold text-slate-700 text-lg">
+                        <i class="fa-solid fa-chart-pie text-sky-500 mr-2"></i> Kết quả học tập của em
+                    </h3>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="p-4 rounded-2xl bg-green-50 border border-green-200 text-center">
+                            <div id="home-correct-count" class="text-3xl font-bold text-green-600">0</div>
+                            <div class="text-xs sm:text-sm font-bold text-green-700 mt-1">Số câu đã nắm vững</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-red-50 border border-red-200 text-center">
+                            <div id="home-wrong-count" class="text-3xl font-bold text-red-500">0</div>
+                            <div class="text-xs sm:text-sm font-bold text-red-600 mt-1">Số câu cần ôn lại</div>
+                        </div>
+                    </div>
+                    <div class="text-center text-sm font-semibold text-slate-600">
+                        Tỉ lệ trả lời đúng: <span id="home-accuracy" class="text-sky-600 font-bold">0%</span>
+                    </div>
+                </div>
+
+                <!-- Các nút chức năng -->
+                <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border-2 border-slate-100 flex flex-col justify-center gap-3">
+                    <button onclick="startQuiz('wrong')" class="w-full py-3.5 px-5 rounded-2xl bg-orange-500 hover:bg-orange-600 text-white font-bold shadow transition active:scale-95 flex items-center justify-between">
+                        <span><i class="fa-solid fa-rotate-left mr-2"></i> Ôn câu sai</span>
+                        <span id="home-wrong-badge" class="px-2.5 py-0.5 rounded-full bg-white text-orange-600 text-sm font-bold">0</span>
+                    </button>
+                    <button onclick="startQuiz('all')" class="w-full py-3.5 px-5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold shadow transition active:scale-95 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-list-check"></i> Luyện tập tổng hợp
+                    </button>
+                    <button onclick="openResetModal()" class="w-full py-2.5 px-5 rounded-2xl bg-slate-100 hover:bg-red-100 text-slate-600 hover:text-red-600 font-bold text-sm transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-trash-can"></i> Đặt lại tiến độ
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== GIAO DIỆN LÀM BÀI ==================== -->
+        <section id="quiz-view" class="hidden fade-in space-y-4">
+            <!-- Thanh trạng thái trên cùng -->
+            <div class="bg-white rounded-3xl p-4 shadow-md border-2 border-sky-100 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div class="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-start">
+                    <button onclick="goHome()" class="px-4 py-2 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-700 font-bold text-sm transition flex items-center gap-2">
+                        <i class="fa-solid fa-house"></i> Về trang chủ
+                    </button>
+                    <span class="font-bold text-slate-800 text-base sm:text-lg">Tiếng Việt – Lớp 4</span>
+                </div>
+                <div class="flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm font-bold">
+                    <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700">Tổng: <span id="stat-total">52</span></span>
+                    <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-700">Đã làm: <span id="stat-answered">0</span></span>
+                    <span class="px-3 py-1 rounded-full bg-green-100 text-green-700">Đúng: <span id="stat-correct">0</span></span>
+                    <span class="px-3 py-1 rounded-full bg-red-100 text-red-600">Sai: <span id="stat-wrong">0</span></span>
+                </div>
+            </div>
+
+            <!-- Danh sách lưới số thứ tự câu hỏi -->
+            <div class="bg-white rounded-3xl p-4 shadow-md border-2 border-slate-100">
+                <div class="flex items-center justify-between mb-2">
+                    <span id="mode-label" class="text-sm font-bold text-sky-700">
+                        <i class="fa-solid fa-grid-2 mr-1"></i> Danh sách câu hỏi
+                    </span>
+                    <div class="flex items-center gap-3 text-xs font-semibold text-slate-500">
+                        <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> Chưa làm</span>
+                        <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-green-500 inline-block"></span> Đúng</span>
+                        <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-red-500 inline-block"></span> Sai</span>
+                    </div>
+                </div>
+                <div id="question-grid" class="grid grid-cols-7 sm:grid-cols-10 md:grid-cols-13 gap-1.5 sm:gap-2 max-h-40 overflow-y-auto custom-scroll p-1">
+                    <!-- Các nút số câu hỏi được render bằng JS -->
+                </div>
+            </div>
+
+            <!-- Khung hiển thị câu hỏi -->
+            <div class="bg-white rounded-3xl p-5 sm:p-8 shadow-lg border-2 border-yellow-200">
+                <!-- Thông tin phụ của câu hỏi -->
+                <div class="flex flex-wrap items-center gap-2 mb-4">
+                    <span id="q-number-badge" class="px-3 py-1 rounded-xl bg-sky-500 text-white font-bold text-sm">Câu 1</span>
+                    <span id="q-topic-badge" class="px-3 py-1 rounded-xl bg-purple-100 text-purple-700 font-bold text-xs sm:text-sm">Biện pháp nhân hóa</span>
+                    <span id="q-week-badge" class="px-3 py-1 rounded-xl bg-slate-100 text-slate-600 font-semibold text-xs sm:text-sm">Tuần 10</span>
+                    <span id="q-level-badge" class="px-3 py-1 rounded-xl bg-green-100 text-green-700 font-bold text-xs sm:text-sm">Mức 1</span>
+                </div>
+
+                <!-- Nội dung câu hỏi -->
+                <div id="q-text" class="text-lg sm:text-xl font-bold text-slate-800 leading-relaxed mb-6">
+                    <!-- Nội dung câu hỏi -->
+                </div>
+
+                <!-- Khu vực tương tác (Trắc nghiệm / Dropdown / Tự luận) -->
+                <div id="q-interactive-area" class="space-y-3">
+                    <!-- Render động theo loại câu hỏi -->
+                </div>
+
+                <!-- Khu vực phản hồi sau khi kiểm tra -->
+                <div id="q-feedback" class="hidden mt-6 p-4 sm:p-5 rounded-2xl border-2">
+                    <!-- Nội dung phản hồi -->
+                </div>
+
+                <!-- Nút tự đánh giá cho câu Tự luận / Trả lời ngắn -->
+                <div id="q-self-eval" class="hidden mt-4 flex flex-col sm:flex-row gap-3">
+                    <button onclick="selfEvaluate(true)" class="flex-1 py-3 px-4 rounded-2xl bg-green-500 hover:bg-green-600 text-white font-bold shadow transition active:scale-95 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-check-circle"></i> Em đã nắm ý chính
+                    </button>
+                    <button onclick="selfEvaluate(false)" class="flex-1 py-3 px-4 rounded-2xl bg-orange-500 hover:bg-orange-600 text-white font-bold shadow transition active:scale-95 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-heart"></i> Em cần ôn lại
+                    </button>
+                </div>
+
+                <!-- Thanh điều hướng phía dưới -->
+                <div class="mt-8 pt-5 border-t-2 border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                    <button id="btn-prev" onclick="prevQuestion()" class="px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold transition active:scale-95 flex items-center gap-2">
+                        <i class="fa-solid fa-arrow-left"></i> Câu trước
+                    </button>
+
+                    <div class="flex flex-wrap gap-2">
+                        <button id="btn-retry" onclick="retryCurrentQuestion()" class="hidden px-5 py-3 rounded-2xl bg-yellow-400 hover:bg-yellow-500 text-slate-900 font-bold shadow transition active:scale-95 flex items-center gap-2">
+                            <i class="fa-solid fa-rotate-right"></i> Làm lại câu này
+                        </button>
+                        <button id="btn-check" onclick="checkAnswer()" class="px-6 py-3 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-bold shadow-md transition active:scale-95 flex items-center gap-2">
+                            <i class="fa-solid fa-circle-check"></i> Kiểm tra đáp án
+                        </button>
+                    </div>
+
+                    <button id="btn-next" onclick="nextQuestion()" class="px-5 py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-bold shadow transition active:scale-95 flex items-center gap-2">
+                        Câu tiếp theo <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Hộp thoại xác nhận đặt lại tiến độ (Thay thế confirm()) -->
+    <div id="reset-modal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-6 max-w-sm w-full shadow-2xl border-2 border-red-100 text-center fade-in">
+            <div class="w-14 h-14 mx-auto rounded-full bg-red-100 text-red-500 flex items-center justify-center text-2xl mb-4">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <h3 class="text-xl font-bold text-slate-800 mb-2">Đặt lại tiến độ?</h3>
+            <p class="text-slate-600 text-sm mb-6">Tất cả kết quả đúng/sai đã lưu sẽ bị xóa để em làm lại từ đầu. Em chắc chắn muốn đặt lại chứ?</p>
+            <div class="flex gap-3">
+                <button onclick="closeResetModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold">Hủy</button>
+                <button onclick="confirmResetProgress()" class="flex-1 py-2.5 rounded-xl bg-red-500 hover:bg-red-600 text-white font-bold">Đặt lại</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Thông báo nhỏ (Toast) thay thế alert() -->
+    <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-800 text-white px-5 py-3 rounded-2xl shadow-xl font-semibold text-sm z-50 transition-all"></div>
+
+    <script>
+        /* =====================================================================
+           DỮ LIỆU 52 CÂU HỎI TIẾNG VIỆT LỚP 4 (Dễ dàng chỉnh sửa / bổ sung)
+           Loại câu hỏi (type):
+           - 'mcq': Trắc nghiệm 4 lựa chọn A, B, C, D
+           - 'dropdown': Điền khuyết dạng danh sách thả (select)
+           - 'essay': Tự luận / Trả lời ngắn (học sinh tự đánh giá sau khi xem gợi ý)
+        ===================================================================== */
+        const QUESTIONS = [
+            // --- 1. Biện pháp nhân hóa ---
+            {
+                id: 1,
+                topic: "Biện pháp nhân hóa",
+                week: "Tuần 10",
+                level: 1,
+                type: "dropdown",
+                question: "Trong câu sau: 'Chị ong nâu nâu nâu nâu, chị bay đi đâu đi đâu?' Từ dùng để nhân hóa là: ...",
+                options: ["Chị", "ong nâu", "bay đi", "đâu"],
+                answer: "Chị",
+                explanation: "Từ \"Chị\" dùng để gọi người, nay được dùng để gọi con ong."
+            },
+            {
+                id: 2,
+                topic: "Biện pháp nhân hóa",
+                week: "Tuần 11",
+                level: 1,
+                type: "mcq",
+                question: "Tác dụng của biện pháp nhân hoá trong câu: \"Chị Gió xuân khẽ lướt qua, thì thầm trò chuyện với vòm lá xanh.\" là gì?",
+                options: [
+                    "Giúp giải thích tốc độ di chuyển của gió",
+                    "Làm cho gió và vòm lá trở nên gần gũi, sinh động, có tâm hồn như con người",
+                    "Cho biết thời gian chính xác của mùa xuân",
+                    "Làm cho câu văn ngắn gọn hơn"
+                ],
+                answer: 1,
+                explanation: "Biện pháp nhân hóa giúp sự vật (gió, vòm lá) trở nên gần gũi, sinh động và có cảm xúc như con người."
+            },
+            {
+                id: 3,
+                topic: "Biện pháp nhân hóa",
+                week: "Tuần 10",
+                level: 2,
+                type: "mcq",
+                question: "Tác giả đã sử dụng cách nhân hóa nào trong câu văn sau: Bác chổi rơm đứng tựa ở góc tường, lặng lẽ chờ chúng em đến dọn dẹp lớp học.",
+                options: [
+                    "Trò chuyện trực tiếp với chiếc chổi rơm như với bạn bè.",
+                    "Dùng từ gọi người và từ tả đặc điểm, hoạt động của người để tả chiếc chổi rơm.",
+                    "So sánh chiếc chổi rơm với một chiếc máy hút bụi hiện đại.",
+                    "Liệt kê các công dụng dọn dẹp của chiếc chổi rơm."
+                ],
+                answer: 1,
+                explanation: "Từ \"Bác\" dùng để gọi người; \"đứng tựa\", \"lặng lẽ chờ\" là hoạt động, trạng thái của con người."
+            },
+            {
+                id: 4,
+                topic: "Biện pháp nhân hóa",
+                week: "Tuần 11",
+                level: 2,
+                type: "mcq",
+                question: "Câu văn nào dưới đây có sử dụng biện pháp nhân hoá?",
+                options: [
+                    "Mùa xuân đến, cây cối trong vườn đâm chồi nảy lộc.",
+                    "Gió thổi mạnh làm những chiếc lá rơi xuống mặt đường.",
+                    "Chị Gió xuân khẽ lướt qua, thì thì thầm trò chuyện với vòm lá xanh xơ xác.",
+                    "Những chiếc lá thu vàng rơi rải rác khắp ngõ xóm."
+                ],
+                answer: 2,
+                explanation: "Gió được gọi bằng \"Chị\" và có hành động \"thì thầm trò chuyện\" như con người."
+            },
+            {
+                id: 5,
+                topic: "Biện pháp nhân hóa",
+                week: "Tuần 11",
+                level: 2,
+                type: "mcq",
+                question: "Đọc hai câu sau: \"Những anh chuồn ớt đỏ thắm như ngọn lửa. Những cô chuồn chuồn kim nhịn ăn để thân hình mảnh dẻ, mắt to, mình nhỏ xíu, thướt tha bay lượn.\" (Xuân Quỳnh). Hình ảnh nhân hoá trong hai câu trên có tác dụng gì?",
+                options: [
+                    "Giải thích nguyên nhân vì sao chuồn ớt lại có màu đỏ.",
+                    "Giúp người đọc biết được chính xác chiều cao và cân nặng của chuồn chuồn.",
+                    "Làm cho câu thơ ngắn gọn và dễ thuộc hơn.",
+                    "Làm cho các con vật trở nên gần gũi, sinh động, có xưng hô và tính cách giống như con người."
+                ],
+                answer: 3,
+                explanation: "Các từ \"anh\", \"cô\", \"nhịn ăn\" giúp con vật trở nên sinh động, gần gũi như con người."
+            },
+            {
+                id: 6,
+                topic: "Biện pháp nhân hóa",
+                week: "Tuần 11",
+                level: 2,
+                type: "mcq",
+                question: "Câu văn nào dưới đây sử dụng kết hợp cả hai biện pháp nghệ thuật so sánh và nhân hoá?",
+                options: [
+                    "Bầu trời dịu dàng trôi nhẹ trong nắng thu.",
+                    "Mùa hè, những làn sóng dạo chơi tung tăng trên mặt biển.",
+                    "Bầu trời xanh như mặt nước trong ao.",
+                    "Từ tay tôi, chiếc bình tưới như chú voi con dễ thương đung đưa vòi, rắc mưa rào xuống luống hoa."
+                ],
+                answer: 3,
+                explanation: "So sánh: \"chiếc bình tưới như chú voi con\". Nhân hóa: \"chú voi con dễ thương đung đưa vòi\"."
+            },
+            {
+                id: 7,
+                topic: "Biện pháp nhân hóa",
+                week: "Tuần 11",
+                level: 2,
+                type: "mcq",
+                question: "Trong câu: \"Bác gà trống đĩnh đạc bước ra sân cất tiếng gáy vang.\", con gà trống được nhân hoá bằng cách nào?",
+                options: [
+                    "Trò chuyện trực tiếp với gà trống",
+                    "Dùng từ gọi người và từ tả hoạt động/tính cách của người để tả gà trống",
+                    "So sánh gà trống với chiếc đồng hồ",
+                    "Tả tiếng gáy của gà trống giống tiếng nhạc"
+                ],
+                answer: 1,
+                explanation: "Từ \"Bác\" là từ gọi người; \"đĩnh đạc bước ra sân\" tả dáng vẻ, hoạt động của người."
+            },
+            {
+                id: 8,
+                topic: "Biện pháp nhân hóa",
+                week: "Tuần 12",
+                level: 2,
+                type: "essay",
+                question: "Điền các động từ / tính từ chỉ hoạt động, đặc điểm của con người thích hợp vào chỗ trống để hoàn thiện phép nhân hoá trong đoạn văn sau: \"Mặt trời hốt hoảng .......... sau rặng núi xa. Chị Mây trắng dịu dàng .......... chiếc áo hồng thắm đi dạo chơi. Mấy chú Chim sâu nhí nhảnh .......... trên cành cây cất tiếng hát tươi vui.\"",
+                sampleAnswer: "lặn / trốn, mặc / khoác, nhảy nhót / vui đùa (hoặc các từ chỉ hoạt động, đặc điểm của con người phù hợp khác)."
+            },
+            {
+                id: 9,
+                topic: "Biện pháp nhân hóa",
+                week: "Tuần 11",
+                level: 3,
+                type: "essay",
+                question: "Để nhắc nhở các bạn giữ gìn đồ dùng học tập ngăn nắp, em hãy viết một lời nhắn ngắn (1–2 câu) đóng vai chiếc hộp bút hoặc chiếc thước kẻ nói với các bạn nhỏ (có sử dụng biện pháp nhân hóa).",
+                sampleAnswer: "Các bạn ơi, sau khi dùng xong hãy xếp tớ gọn gàng vào cặp sách nhé!"
+            },
+            {
+                id: 10,
+                topic: "Biện pháp nhân hóa",
+                week: "Tuần 11",
+                level: 3,
+                type: "essay",
+                question: "Viết 1 – 2 câu tả một con vật em yêu thích, trong đó có sử dụng biện pháp nhân hoá (gạch chân dưới từ ngữ thể hiện phép nhân hoá).",
+                sampleAnswer: "Gợi ý: Chú mèo Mướp nhà em rất chăm chỉ, mỗi buổi sáng chú đều ngồi trên hiên nhà liếm láp bộ lông và vươn vai chào ông mặt trời. (Từ nhân hóa: Chú, chăm chỉ, chào ông mặt trời)."
+            },
+            {
+                id: 11,
+                topic: "Biện pháp nhân hóa",
+                week: "Tuần 11",
+                level: 3,
+                type: "essay",
+                question: "Trong một buổi sáng đẹp trời, em cùng mẹ ngắm những bông hoa trong vườn. Hãy viết một câu văn tả bông hoa nở trong nắng sớm cho sinh động, gợi tả bằng cách sử dụng biện pháp nhân hóa.",
+                sampleAnswer: "Gợi ý: Trong nắng sớm, những cô hoa hồng khẽ xòe cánh mỉm cười chào đón bầy ong bướm ghé thăm."
+            },
+            {
+                id: 12,
+                topic: "Biện pháp nhân hóa",
+                week: "Tuần 11",
+                level: 3,
+                type: "essay",
+                question: "Đặt một câu có sử dụng biện pháp nghệ thuật nhân hóa để nói về một loài cây ở xung quanh em.",
+                sampleAnswer: "Gợi ý: Bác bàng già đứng sừng sững giữa sân trường, dang rộng đôi tay che mát cho chúng em vui chơi."
+            },
+
+            // --- 7. Danh từ ---
+            {
+                id: 13,
+                topic: "Danh từ",
+                week: "Tuần 1",
+                level: 1,
+                type: "mcq",
+                question: "Trong các từ dưới đây, từ nào là danh từ chỉ hiện tượng tự nhiên?",
+                options: ["Cơn mưa", "Trường học", "Bố mẹ", "Cây đa"],
+                answer: 0,
+                explanation: "\"Cơn mưa\" là danh từ chỉ hiện tượng tự nhiên."
+            },
+            {
+                id: 14,
+                topic: "Danh từ",
+                week: "Tuần 2",
+                level: 1,
+                type: "essay",
+                question: "Hãy tìm và ghi lại 2 danh từ chung chỉ dụng cụ học tập và 2 danh từ riêng chỉ tên địa lí Việt Nam.",
+                sampleAnswer: "Gợi ý: 2 danh từ chung: bút, thước kẻ. 2 danh từ riêng: Hà Nội, Hồ Gươm."
+            },
+            {
+                id: 15,
+                topic: "Danh từ",
+                week: "Tuần 2",
+                level: 1,
+                type: "mcq",
+                question: "Dòng nào dưới đây chỉ gồm các Danh từ riêng?",
+                options: [
+                    "học sinh, thầy giáo, Hà Nội, dòng sông",
+                    "Hà Nội, Cửu Long, Kim Đồng, Hồ Gươm",
+                    "Việt Nam, con đường, Phú Thọ, cây đa",
+                    "Cao Bằng, Hoà Bình, ngôi trường, bác sĩ"
+                ],
+                answer: 1,
+                explanation: "Tất cả các từ ở phương án B đều là tên riêng (viết hoa)."
+            },
+            {
+                id: 16,
+                topic: "Danh từ",
+                week: "Tuần 2",
+                level: 1,
+                type: "mcq",
+                question: "Dòng nào dưới đây chỉ gồm các Danh từ riêng?",
+                options: [
+                    "Thất Sơn, Ba Vì, Cửu Long, Kim Đồng",
+                    "sông núi, thành phố, Hà Nội, Cần Thơ",
+                    "học sinh, Chu Văn An, thầy giáo, Trường Sơn",
+                    "Việt Nam, con đường, Phú Thọ, cây bàng"
+                ],
+                answer: 0,
+                explanation: "Tất cả các từ ở phương án A đều là danh từ riêng chỉ địa danh và tên người."
+            },
+            {
+                id: 17,
+                topic: "Danh từ",
+                week: "Tuần 4",
+                level: 1,
+                type: "mcq",
+                question: "Dòng nào dưới đây viết đúng quy tắc chính tả?",
+                options: [
+                    "Nhà máy Thủy điện hòa bình",
+                    "Nhà máy thủy điện Hòa Bình",
+                    "Nhà máy Thủy điện Hòa Bình",
+                    "Nhà Máy Thủy Điện Hòa Bình"
+                ],
+                answer: 2,
+                explanation: "Theo đáp án của giáo viên: C. Nhà máy Thủy điện Hòa Bình."
+            },
+
+            // --- 8. Động từ ---
+            {
+                id: 18,
+                topic: "Động từ",
+                week: "Tuần 7",
+                level: 1,
+                type: "mcq",
+                question: "Từ nào dưới đây là động từ trong câu: “Minh luôn chăm chỉ học tập để thực hiện ước mơ”?",
+                options: ["Minh.", "Chăm chỉ.", "Học tập.", "Ước mơ."],
+                answer: 2,
+                explanation: "\"Học tập\" là động từ chỉ hoạt động."
+            },
+            {
+                id: 19,
+                topic: "Động từ",
+                week: "Tuần 5",
+                level: 1,
+                type: "mcq",
+                question: "Dòng nào dưới đây chỉ gồm các động từ chỉ hoạt động di chuyển?",
+                options: [
+                    "bơi, chạy, trèo, đi, bay",
+                    "suy nghĩ, yêu thương, nhớ, mong",
+                    "xanh, đỏ, cao, rộng",
+                    "bác sĩ, kĩ sư, nông dân, học sinh"
+                ],
+                answer: 0,
+                explanation: "Bơi, chạy, trèo, đi, bay đều là các hoạt động di chuyển."
+            },
+            {
+                id: 20,
+                topic: "Động từ",
+                week: "Tuần 7",
+                level: 2,
+                type: "mcq",
+                question: "Trong câu văn: \"Trong lúc chờ ban giám khảo đọc kết quả chung cuộc, Minh vừa <em class=\"italic text-sky-700 underline decoration-sky-400\" style=\"font-style: italic;\">mong ngóng</em> tên đội mình, vừa hồi hộp lắng nghe từng lời xướng tên, rồi vô cùng <em class=\"italic text-sky-700 underline decoration-sky-400\" style=\"font-style: italic;\">ngạc nhiên</em> khi vinh dự nhận được giải Nhất.\", các từ được in nghiêng thuộc nhóm từ nào?",
+                options: [
+                    "Động từ chỉ hoạt động",
+                    "Động từ chỉ trạng thái cảm xúc",
+                    "Động từ chỉ sự di chuyển",
+                    "Danh từ"
+                ],
+                answer: 1,
+                explanation: "\"Mong ngóng\" và \"ngạc nhiên\" đều chỉ trạng thái cảm xúc."
+            },
+            {
+                id: 21,
+                topic: "Động từ",
+                week: "Tuần 7",
+                level: 2,
+                type: "mcq",
+                question: "Trong câu: “Siêng giật cần liên tục, rồi chuyển cần câu qua Nam.”, các từ “giật”, “chuyển” thuộc từ loại nào?",
+                options: ["Danh từ", "Động từ", "Tính từ", "Danh từ riêng"],
+                answer: 1,
+                explanation: "\"Giật\", \"chuyển\" là các động từ chỉ hoạt động."
+            },
+
+            // --- 9. Tính từ ---
+            {
+                id: 22,
+                topic: "Tính từ",
+                week: "Tuần 12",
+                level: 1,
+                type: "mcq",
+                question: "Từ nào dưới đây không phải là tính từ:",
+                options: ["đỏ tươi", "xanh thẳm", "tính nết", "tím biếc"],
+                answer: 2,
+                explanation: "\"Tính nết\" là danh từ, không phải tính từ."
+            },
+            {
+                id: 23,
+                topic: "Tính từ",
+                week: "Tuần 12",
+                level: 1,
+                type: "mcq",
+                question: "Dòng nào dưới đây gồm toàn các tính từ chỉ màu sắc?",
+                options: [
+                    "xanh ngắt, đỏ thắm, vàng ruộm, trắng tinh",
+                    "đi đứng, chạy nhảy, vui chơi, học tập",
+                    "ngôi nhà, cánh đồng, dòng sông, ngọn núi",
+                    "rộn ràng, hối hả, nhộn nhịp, thì thầm"
+                ],
+                answer: 0,
+                explanation: "Tất cả các từ ở phương án A đều chỉ màu sắc."
+            },
+            {
+                id: 24,
+                topic: "Tính từ",
+                week: "Tuần 14",
+                level: 1,
+                type: "mcq",
+                question: "Trong giờ ra chơi tại sân trường, Nam quan sát các bạn đang đá cầu và viết câu: \"Trái cầu lông bay rất nhanh qua lại giữa hai đội.\" Từ \"rất\" trong câu văn trên đóng vai trò gì?",
+                options: [
+                    "Là tính từ chỉ tốc độ của trái cầu",
+                    "Bổ sung ý nghĩa chỉ mức độ cho tính từ \"nhanh\"",
+                    "Là danh từ chỉ hoạt động đá cầu",
+                    "Là động từ chỉ sự di chuyển của trái cầu"
+                ],
+                answer: 1,
+                explanation: "Từ \"rất\" bổ sung ý nghĩa chỉ mức độ cao cho tính từ \"nhanh\"."
+            },
+            {
+                id: 25,
+                topic: "Tính từ",
+                week: "Tuần 12",
+                level: 1,
+                type: "essay",
+                question: "Tìm và ghi lại 2 tính từ trong câu văn sau: \"Chiếc lá bàng đỏ rực làm cánh bướm, những chiếc lá phượng nhỏ xíu xếp thành đàn cá đang bơi lội.\" 2 tính từ là: ...",
+                sampleAnswer: "đỏ rực, nhỏ xíu"
+            },
+            {
+                id: 26,
+                topic: "Tính từ",
+                week: "Tuần 12",
+                level: 2,
+                type: "essay",
+                question: "Tìm 2 tính từ có trong câu văn sau: “Mỗi bạn sẽ tự tay trang trí một tấm thiệp nhỏ từ giấy màu, viết vào đó điều ước cho năm mới hoặc kể lại một kỉ niệm vui nhất của mình dưới mái trường.” 2 tính từ là: ...",
+                sampleAnswer: "nhỏ, vui nhất / mới"
+            },
+            {
+                id: 27,
+                topic: "Tính từ",
+                week: "Tuần 12",
+                level: 2,
+                type: "mcq",
+                question: "Dòng nào chỉ gồm các tính từ?",
+                options: [
+                    "rực rỡ, thanh mát, tròn xoe.",
+                    "tím biếc, trong veo, nhà cửa.",
+                    "dịu dàng, ánh nắng, chói chang.",
+                    "mênh mông, heo hút, đường phố."
+                ],
+                answer: 0,
+                explanation: "Cả 3 từ \"rực rỡ, thanh mát, tròn xoe\" đều là tính từ."
+            },
+            {
+                id: 28,
+                topic: "Tính từ",
+                week: "Tuần 12",
+                level: 2,
+                type: "mcq",
+                question: "Chọn tính từ thích hợp nhất để thay thế cho khoảng trống trong câu: \"Tiếng suối chảy ....... qua từng kẽ đá giữa rừng khuya.\"",
+                options: ["róc rách", "đỏ rực", "chói chang", "ngoan ngoãn"],
+                answer: 0,
+                explanation: "\"Róc rách\" là từ phù hợp để tả âm thanh tiếng suối chảy."
+            },
+            {
+                id: 29,
+                topic: "Tính từ",
+                week: "Tuần 12",
+                level: 2,
+                type: "mcq",
+                question: "Khi đi tham quan vườn thú cùng lớp, Mai ghi chép lại đặc điểm của các con vật. Dãy từ nào dưới đây chỉ gồm các tính từ chỉ kích thước, hình dáng mà Mai có thể dùng để tả vóc dáng các con vật?",
+                options: [
+                    "hung dữ, thân thiện, nhanh nhẹn, thông minh",
+                    "to lớn, nhỏ xíu, cao nghều, đồ sộ",
+                    "đen tuyền, trắng tinh, vàng ruộm, xám xịt",
+                    "gầm thét, gáy vang, leo trèo, bắt chước"
+                ],
+                answer: 1,
+                explanation: "Các từ \"to lớn, nhỏ xíu, cao nghều, đồ sộ\" chỉ kích thước, hình dáng."
+            },
+            {
+                id: 30,
+                topic: "Tính từ",
+                week: "Tuần 14",
+                level: 2,
+                type: "mcq",
+                question: "Dãy tính từ nào dưới đây được sắp xếp theo mức độ tăng dần của đặc điểm?",
+                options: [
+                    "cao ➔ khá cao ➔ rất cao",
+                    "rất cao ➔ hơi cao ➔ cao",
+                    "cao ➔ hơi cao ➔ thấp",
+                    "cực kì cao ➔ cao ➔ khá cao"
+                ],
+                answer: 0,
+                explanation: "Mức độ tăng dần: cao < khá cao < rất cao."
+            },
+            {
+                id: 31,
+                topic: "Tính từ",
+                week: "Tuần 14",
+                level: 2,
+                type: "mcq",
+                question: "Trong câu: \"Nắng thu chiếu xuống làm dòng sông trở nên rất đẹp.\", từ \"rất\" có tác dụng gì?",
+                options: [
+                    "Là danh từ chỉ thời gian",
+                    "Bổ sung ý nghĩa về mức độ cho tính từ \"đẹp\"",
+                    "Là động từ chỉ hoạt động",
+                    "Nối hai vế câu với nhau"
+                ],
+                answer: 1,
+                explanation: "Từ \"rất\" bổ sung ý nghĩa mức độ cho tính từ \"đẹp\"."
+            },
+            {
+                id: 32,
+                topic: "Tính từ",
+                week: "Tuần 5",
+                level: 3,
+                type: "essay",
+                question: "Sau chuyến tham quan bảo tàng cùng lớp, em hãy viết 2–3 câu ngắn gửi vào nhóm lớp (hoặc viết nhật kí) chia sẻ cảm xúc của em, trong đó có sử dụng ít nhất 2 tính từ chỉ cảm xúc.",
+                sampleAnswer: "Gợi ý: Hôm nay đi tham quan bảo tàng cùng lớp, em cảm thấy rất hào hứng và vui vẻ. Em còn thấy vô cùng tự hào về lịch sử dân tộc mình."
+            },
+
+            // --- 10. Danh từ, Động từ, Tính từ ---
+            {
+                id: 33,
+                topic: "Danh từ, Động từ, Tính từ",
+                week: "Tuần 12",
+                level: 1,
+                type: "mcq",
+                question: "Dòng nào dưới đây gồm toàn các tính từ?",
+                options: [
+                    "chạy, nhảy, vui vẻ",
+                    "hiền lành, chăm chỉ, rực rỡ",
+                    "ngôi trường, bàn ghế, sách vở",
+                    "học tập, đoàn kết, xây dựng"
+                ],
+                answer: 1,
+                explanation: "\"Hiền lành, chăm chỉ, rực rỡ\" đều là tính từ."
+            },
+            {
+                id: 34,
+                topic: "Danh từ, Động từ, Tính từ",
+                week: "Tuần 15",
+                level: 1,
+                type: "mcq",
+                question: "Dòng nào sau đây gồm các tính từ?",
+                options: [
+                    "chơi(chuyền), nô đùa, nhức nhối",
+                    "xù xì, chậm rãi, đỏ rực.",
+                    "lũ trẻ, giấc mơ, thầm thì",
+                    "nhiều, đỏ rực, viết"
+                ],
+                answer: 1,
+                explanation: "\"Xù xì, chậm rãi, đỏ rực\" đều là tính từ."
+            },
+            {
+                id: 35,
+                topic: "Danh từ, Động từ, Tính từ",
+                week: "Tuần 7",
+                level: 2,
+                type: "essay",
+                question: "Tìm và ghi lại 2 danh từ và 2 động từ có trong câu văn sau: “Bi dùng kéo và thước kẻ cắt những tấm bìa cứng thành mái nhà.”",
+                sampleAnswer: "Danh từ: kéo, thước kẻ, tấm bìa, mái nhà, Bi. Động từ: dùng, cắt."
+            },
+            {
+                id: 36,
+                topic: "Danh từ, Động từ, Tính từ",
+                week: "Tuần 14",
+                level: 2,
+                type: "essay",
+                question: "Xếp các từ in nghiêng trong câu sau vào hai nhóm Danh từ và Tính từ: “Nhìn <em class=\"italic underline decoration-sky-400 text-sky-700\">nụ cười</em> <em class=\"italic underline decoration-sky-400 text-sky-700\">hiền hậu</em> của <em class=\"italic underline decoration-sky-400 text-sky-700\">bà</em>, Minh thấy lòng tràn ngập <em class=\"italic underline decoration-sky-400 text-sky-700\">niềm vui</em>.”",
+                sampleAnswer: "Danh từ: nụ cười, niềm vui. Tính từ: hiền hậu."
+            },
+            {
+                id: 37,
+                topic: "Danh từ, Động từ, Tính từ",
+                week: "Tuần 12",
+                level: 2,
+                type: "mcq",
+                question: "Trong hai câu sau: (1) Chúng em đang tham gia một cuộc thi vẽ tranh. (2) Các bạn nhỏ thi xem ai chạy nhanh hơn. Từ \"thi\" trong câu (1) và câu (2) lần lượt thuộc từ loại gì?",
+                options: [
+                    "Câu (1) là Danh từ; Câu (2) là Động từ",
+                    "Cả hai từ đều là Động từ",
+                    "Câu (1) là Động từ; Câu (2) là Tính từ",
+                    "Cả hai từ đều là Danh từ"
+                ],
+                answer: 0,
+                explanation: "Trong \"cuộc thi\", \"thi\" nằm trong danh từ. Trong \"thi xem ai chạy nhanh hơn\", \"thi\" là động từ."
+            },
+            {
+                id: 38,
+                topic: "Danh từ, Động từ, Tính từ",
+                week: "Tuần 12",
+                level: 3,
+                type: "essay",
+                question: "Viết 1 câu nói về hoạt động của một con vật mà em đã quan sát, trong đó có sử dụng ít nhất 1 danh từ, 1 động từ, 1 tính từ. Gạch chân dưới các danh từ, động từ, tính từ đó.",
+                sampleAnswer: "Gợi ý: Con mèo (danh từ) đang ngủ (động từ) say sưa (tính từ) trên ghế."
+            },
+
+            // --- 11. Dấu gạch ngang ---
+            {
+                id: 39,
+                topic: "Dấu gạch ngang",
+                week: "Tuần 15",
+                level: 1,
+                type: "mcq",
+                question: "Trong câu văn: \"Tuyến xe buýt Bến xe Giáp Bát – Bến xe Gia Lâm hoạt động liên tục hằng ngày.\", dấu gạch ngang được dùng với công dụng gì?",
+                options: [
+                    "Đánh dấu lời nói trực tiếp của nhân vật.",
+                    "Nối các từ ngữ trong một liên danh.",
+                    "Đánh dấu các ý trong một đoạn liệt kê.",
+                    "Giải thích ý nghĩa cho từ ngữ đứng trước."
+                ],
+                answer: 1,
+                explanation: "Dấu gạch ngang nối hai địa điểm trong tên tuyến xe (liên danh)."
+            },
+            {
+                id: 40,
+                topic: "Dấu gạch ngang",
+                week: "Tuần 15",
+                level: 1,
+                type: "mcq",
+                question: "Trong câu: \"Chuyến tàu hỏa Hà Nội – Vinh khởi hành hàng ngày.\", dấu gạch ngang có công dụng gì?",
+                options: [
+                    "Đánh dấu lời nói trực tiếp của nhân vật",
+                    "Nối các từ ngữ trong một liên danh",
+                    "Đánh dấu các ý trong đoạn liệt kê",
+                    "Bổ sung chú thích cho câu"
+                ],
+                answer: 1,
+                explanation: "Dấu gạch ngang nối hai tên địa danh Hà Nội và Vinh (liên danh)."
+            },
+            {
+                id: 41,
+                topic: "Dấu gạch ngang",
+                week: "Tuần 15",
+                level: 1,
+                type: "mcq",
+                question: "Dấu gạch ngang trong trường hợp sau có công dụng gì? Bà ngừng nhai trầu, đôi mắt hiền từ dưới làn tóc trắng nhìn cháu, âu yếm và mến thương:<br>– Đi vào trong nhà kẻo nắng, cháu! (Thạch Lam)",
+                options: [
+                    "Đánh dấu lời nói trực tiếp của nhân vật.",
+                    "Đánh dấu các ý trong một đoạn liệt kê.",
+                    "Nối các từ ngữ trong một liên danh.",
+                    "Đánh dấu phần chú thích."
+                ],
+                answer: 0,
+                explanation: "Dấu gạch ngang đặt ở đầu dòng trước lời nói của người bà."
+            },
+            {
+                id: 42,
+                topic: "Dấu gạch ngang",
+                week: "Tuần 15",
+                level: 1,
+                type: "mcq",
+                question: "Dấu gạch ngang trong trường hợp sau có công dụng gì? Chị ong vừa bay đi tìm mật, vừa ngoái đầu lại nói với tôi:<br>– Kiến ơi! Em cần tích luỹ thức ăn cho mùa đông. Mùa đông sắp tới rồi!",
+                options: [
+                    "Đánh dấu lời nói trực tiếp của nhân vật.",
+                    "Đánh dấu các ý trong một đoạn liệt kê.",
+                    "Đánh dấu phần chú thích",
+                    "Nối các từ ngữ trong một liên danh."
+                ],
+                answer: 0,
+                explanation: "Dấu gạch ngang đánh dấu lời nói trực tiếp của chị ong."
+            },
+            {
+                id: 43,
+                topic: "Dấu gạch ngang",
+                week: "Tuần 15",
+                level: 1,
+                type: "mcq",
+                question: "Đọc đoạn văn sau và cho biết các dấu gạch ngang ở đầu mỗi dòng có công dụng gì?<br>Các nhiệm vụ chính của nhóm 1 trong tuần này bao gồm:<br>– Trực nhật và vệ sinh lớp học sạch sẽ.<br>– Tới thư viện mượn sách tham khảo môn Tiếng Việt.<br>– Sắp xếp lại góc học tập ngăn nắp.",
+                options: [
+                    "Đánh dấu lời nói trực tiếp của bạn Lớp trưởng.",
+                    "Đánh dấu các ý trong một đoạn liệt kê.",
+                    "Nối các từ ngữ trong một liên danh.",
+                    "Giải thích ý nghĩa cho tiêu đề bài viết."
+                ],
+                answer: 1,
+                explanation: "Các dấu gạch ngang dùng để liệt kê từng nhiệm vụ của nhóm."
+            },
+            {
+                id: 44,
+                topic: "Dấu gạch ngang",
+                week: "Tuần 15",
+                level: 2,
+                type: "essay",
+                question: "Thêm dấu gạch ngang vào những vị trí thích hợp trong câu sau: a. Để tiết kiệm nước, em cần ghi nhớ: Mở vòi nước vừa phải, Lấy nước vừa đủ dùng, Khoá vòi ngay sau khi sử dụng xong; Tái sử dụng nước hợp lí; Kêu gọi mọi người cùng thực hiện.",
+                sampleAnswer: "Đặt dấu – đầu mỗi ý liệt kê:\n– Mở vòi nước vừa phải,\n– Lấy nước vừa đủ dùng,\n– Khoá vòi ngay sau khi sử dụng xong;\n– Tái sử dụng nước hợp lí;\n– Kêu gọi mọi người cùng thực hiện."
+            },
+            {
+                id: 45,
+                topic: "Dấu gạch ngang",
+                week: "Tuần 15",
+                level: 3,
+                type: "essay",
+                question: "Chuyển câu thoại sau sang hình thức sử dụng dấu gạch ngang đúng quy tắc: Ông nâng bổng cô con gái nhỏ lên vai, hân hoan nói: \"Đây sẽ là giáo sư đời thứ bảy của gia tộc tôi!\"",
+                sampleAnswer: "Ông nâng bổng cô con gái nhỏ lên vai, hân hoan nói:\n– Đây sẽ là giáo sư đời thứ bảy của gia tộc tôi!"
+            },
+            {
+                id: 46,
+                topic: "Dấu gạch ngang",
+                week: "Tuần 15",
+                level: 3,
+                type: "essay",
+                question: "Lớp em chuẩn bị tổ chức hoạt động 'Ngày hội tái chế'. Em hãy viết một đoạn ngắn hướng dẫn các bạn chuẩn bị 3–4 vật dụng cần thiết, có sử dụng dấu gạch ngang để liệt kê.",
+                sampleAnswer: "Gợi ý: Để chuẩn bị cho Ngày hội tái chế, các bạn cần mang theo:\n– Vỏ chai nhựa đã rửa sạch\n– Bìa các-tông cũ\n– Kéo và băng dính."
+            },
+
+            // --- 12. MRVT chủ điểm: Chắp cánh ước mơ ---
+            {
+                id: 47,
+                topic: "MRVT: Chắp cánh ước mơ",
+                week: "Tuần 11",
+                level: 1,
+                type: "mcq",
+                question: "Dòng nào dưới đây gồm các từ ngữ chỉ hoài bão, mong ước đẹp đẽ của con người?",
+                options: [
+                    "Ước mơ, khát vọng, hoài bão, ước vọng",
+                    "Ước chừng, ước lượng, tính toán, đo đạc",
+                    "Thất vọng, nản chí, buông xuôi, lười nhát",
+                    "Nghi ngờ, lo lắng, hoang mang, sợ hãi"
+                ],
+                answer: 0,
+                explanation: "\"Ước mơ, khát vọng, hoài bão, ước vọng\" đều chỉ mong ước đẹp đẽ."
+            },
+            {
+                id: 48,
+                topic: "MRVT: Chắp cánh ước mơ",
+                week: "Tuần 14",
+                level: 1,
+                type: "mcq",
+                question: "Nhóm từ nào dưới đây gồm toàn những từ chỉ phẩm chất tốt đẹp cần có để thực hiện ước mơ?",
+                options: [
+                    "Lười biếng, chủ quan, nóng nảy.",
+                    "Kiên trì, chăm chỉ, trách nhiệm.",
+                    "Hấp tấp, vội vàng, cẩu thả.",
+                    "Kiêu căng, tự mãn, ích kỉ."
+                ],
+                answer: 1,
+                explanation: "Kiên trì, chăm chỉ, trách nhiệm là những phẩm chất tốt đẹp."
+            },
+            {
+                id: 49,
+                topic: "MRVT: Chắp cánh ước mơ",
+                week: "Tuần 14",
+                level: 3,
+                type: "mcq",
+                question: "Để khuyên một người bạn không nên bỏ cuộc khi gặp bài toán khó, em sẽ dùng câu thành ngữ/tục ngữ nào phù hợp nhất?",
+                options: [
+                    "Học một biết mười",
+                    "Uống nước nhớ nguồn",
+                    "Ăn quả nhớ kẻ trồng cây",
+                    "Thất bại là mẹ thành công"
+                ],
+                answer: 3,
+                explanation: "\"Thất bại là mẹ thành công\" khuyên chúng ta kiên trì, không nản chí."
+            },
+
+            // --- 13. MRVT CĐ: Mỗi người một vẻ ---
+            {
+                id: 50,
+                topic: "MRVT: Mỗi người một vẻ",
+                week: "Tuần 2",
+                level: 1,
+                type: "mcq",
+                question: "Từ nào dưới đây KHÔNG thuộc nhóm từ chỉ phẩm chất tốt đẹp của con người?",
+                options: ["Cần cù", "Trung thực", "Nhân ái", "Lười biếng"],
+                answer: 3,
+                explanation: "\"Lười biếng\" là thói quen xấu, không phải phẩm chất tốt đẹp."
+            },
+            {
+                id: 51,
+                topic: "MRVT: Mỗi người một vẻ",
+                week: "Tuần 2",
+                level: 1,
+                type: "mcq",
+                question: "Từ nào dưới đây có nghĩa giống với từ \"kiên trì\"?",
+                options: ["hời hợt", "nản lòng", "nhẫn nại", "vội vã"],
+                answer: 2,
+                explanation: "\"Nhẫn nại\" có nghĩa giống với \"kiên trì\"."
+            },
+
+            // --- 14. MRVT CĐ: Niềm vui sáng tạo ---
+            {
+                id: 52,
+                topic: "MRVT: Niềm vui sáng tạo",
+                week: "Tuần 10",
+                level: 2,
+                type: "mcq",
+                question: "Từ nào dưới đây có nghĩa gần giống với “sáng tạo”?",
+                options: ["Bắt chước.", "Sáng chế.", "Lặp lại.", "Bảo thủ."],
+                answer: 1,
+                explanation: "\"Sáng chế\" có nghĩa gần giống với \"sáng tạo\"."
+            }
+        ];
+
+        /* =====================================================================
+           QUẢN LÝ TRẠNG THÁI (STATE) & LƯU TRỮ LOCALSTORAGE
+        ===================================================================== */
+        const STORAGE_KEY = "tv4a4_ontap_hki_progress_v1";
+        let progress = {}; // Cấu trúc: { [id]: { status: 'correct' | 'wrong', userAnswer: any } }
+        let currentMode = "all"; // 'all' | 'wrong'
+        let activeList = []; // Mảng các id câu hỏi đang hiển thị
+        let currentIndex = 0; // Vị trí hiện tại trong activeList
+
+        // Tải tiến độ từ localStorage
+        function loadProgress() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    progress = JSON.parse(saved);
+                }
+            } catch (e) {
+                progress = {};
+            }
+        }
+
+        // Lưu tiến độ vào localStorage
+        function saveProgress() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+            } catch (e) {
+                console.warn("Không thể lưu vào localStorage");
+            }
+        }
+
+        // Thông báo toast nhanh
+        function showToast(msg) {
+            const toast = document.getElementById("toast");
+            toast.textContent = msg;
+            toast.classList.remove("hidden");
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                toast.classList.add("hidden");
+            }, 2500);
+        }
+
+        // Cập nhật giao diện Trang chủ
+        function updateHomeStats() {
+            const total = QUESTIONS.length;
+            let correct = 0;
+            let wrong = 0;
+
+            QUESTIONS.forEach(q => {
+                const st = progress[q.id]?.status;
+                if (st === "correct") correct++;
+                else if (st === "wrong") wrong++;
+            });
+
+            const answered = correct + wrong;
+            const percent = Math.round((answered / total) * 100);
+            const accuracy = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+
+            document.getElementById("home-progress-text").textContent = `${percent}% (${answered}/${total} câu)`;
+            document.getElementById("home-progress-bar").style.width = `${percent}%`;
+            document.getElementById("home-correct-count").textContent = correct;
+            document.getElementById("home-wrong-count").textContent = wrong;
+            document.getElementById("home-wrong-badge").textContent = wrong;
+            document.getElementById("home-accuracy").textContent = `${accuracy}%`;
+        }
+
+        // Về trang chủ
+        function goHome() {
+            document.getElementById("quiz-view").classList.add("hidden");
+            document.getElementById("home-view").classList.remove("hidden");
+            updateHomeStats();
+        }
+
+        // Bắt đầu làm bài
+        function startQuiz(mode) {
+            currentMode = mode;
+            if (mode === "wrong") {
+                activeList = QUESTIONS.filter(q => progress[q.id]?.status === "wrong").map(q => q.id);
+                if (activeList.length === 0) {
+                    showToast("Em chưa có câu sai nào cần ôn lại. Tuyệt vời!");
+                    return;
+                }
+                document.getElementById("mode-label").innerHTML = `<i class="fa-solid fa-rotate-left mr-1 text-orange-500"></i> Chế độ: Ôn câu sai (${activeList.length} câu)`;
+            } else {
+                activeList = QUESTIONS.map(q => q.id);
+                document.getElementById("mode-label").innerHTML = `<i class="fa-solid fa-list-check mr-1 text-sky-500"></i> Danh sách 52 câu hỏi`;
+            }
+
+            currentIndex = 0;
+            document.getElementById("home-view").classList.add("hidden");
+            document.getElementById("quiz-view").classList.remove("hidden");
+            updateQuizHeaderStats();
+            renderQuestionGrid();
+            renderCurrentQuestion();
+        }
+
+        // Cập nhật thanh thống kê trong màn hình làm bài
+        function updateQuizHeaderStats() {
+            let correct = 0;
+            let wrong = 0;
+            QUESTIONS.forEach(q => {
+                const st = progress[q.id]?.status;
+                if (st === "correct") correct++;
+                else if (st === "wrong") wrong++;
+            });
+            document.getElementById("stat-total").textContent = QUESTIONS.length;
+            document.getElementById("stat-answered").textContent = correct + wrong;
+            document.getElementById("stat-correct").textContent = correct;
+            document.getElementById("stat-wrong").textContent = wrong;
+        }
+
+        // Render lưới số thứ tự câu hỏi
+        function renderQuestionGrid() {
+            const grid = document.getElementById("question-grid");
+            grid.innerHTML = "";
+            activeList.forEach((qId, idx) => {
+                const btn = document.createElement("button");
+                const st = progress[qId]?.status;
+                const isCurrent = idx === currentIndex;
+
+                let cls = "h-9 rounded-xl font-bold text-sm transition flex items-center justify-center border-2 ";
+                if (st === "correct") {
+                    cls += "bg-green-500 text-white border-green-600 ";
+                } else if (st === "wrong") {
+                    cls += "bg-red-500 text-white border-red-600 ";
+                } else {
+                    cls += "bg-slate-100 text-slate-700 border-slate-200 hover:bg-sky-100 ";
+                }
+                if (isCurrent) {
+                    cls += "ring-2 ring-sky-700 ring-offset-1 scale-105 ";
+                }
+
+                btn.className = cls;
+                btn.textContent = qId;
+                btn.onclick = () => {
+                    currentIndex = idx;
+                    renderQuestionGrid();
+                    renderCurrentQuestion();
+                };
+                grid.appendChild(btn);
+            });
+        }
+
+        // Render câu hỏi hiện tại
+        function renderCurrentQuestion() {
+            const qId = activeList[currentIndex];
+            const q = QUESTIONS.find(item => item.id === qId);
+            const saved = progress[qId];
+
+            document.getElementById("q-number-badge").textContent = `Câu ${q.id}`;
+            document.getElementById("q-topic-badge").textContent = q.topic;
+            document.getElementById("q-week-badge").textContent = q.week;
+
+            const levelBadge = document.getElementById("q-level-badge");
+            levelBadge.textContent = `Mức ${q.level}`;
+            if (q.level === 1) levelBadge.className = "px-3 py-1 rounded-xl bg-green-100 text-green-700 font-bold text-xs sm:text-sm";
+            else if (q.level === 2) levelBadge.className = "px-3 py-1 rounded-xl bg-yellow-100 text-yellow-700 font-bold text-xs sm:text-sm";
+            else levelBadge.className = "px-3 py-1 rounded-xl bg-orange-100 text-orange-700 font-bold text-xs sm:text-sm";
+
+            document.getElementById("q-text").innerHTML = q.question;
+
+            const area = document.getElementById("q-interactive-area");
+            area.innerHTML = "";
+
+            const feedback = document.getElementById("q-feedback");
+            const selfEval = document.getElementById("q-self-eval");
+            const btnCheck = document.getElementById("btn-check");
+            const btnRetry = document.getElementById("btn-retry");
+
+            feedback.classList.add("hidden");
+            selfEval.classList.add("hidden");
+            btnCheck.classList.remove("hidden");
+            btnRetry.classList.add("hidden");
+
+            const labels = ["A", "B", "C", "D"];
+
+            if (q.type === "mcq") {
+                q.options.forEach((opt, idx) => {
+                    const label = document.createElement("label");
+                    label.className = "flex items-start gap-3 p-4 rounded-2xl border-2 border-slate-200 hover:border-sky-400 hover:bg-sky-50 cursor-pointer transition select-none";
+                    const checked = saved?.userAnswer === idx ? "checked" : "";
+                    const disabled = saved?.status ? "disabled" : "";
+                    label.innerHTML = `
+                        <input type="radio" name="mcq-option" value="${idx}" ${checked} ${disabled} class="mt-1 w-5 h-5 text-sky-600 focus:ring-sky-500 shrink-0">
+                        <span class="font-semibold text-slate-800"><span class="font-bold text-sky-700 mr-1">${labels[idx]}.</span> ${opt}</span>
+                    `;
+                    area.appendChild(label);
+                });
+            } else if (q.type === "dropdown") {
+                const select = document.createElement("select");
+                select.id = "dropdown-answer";
+                select.className = "w-full sm:w-80 p-3.5 rounded-2xl border-2 border-sky-300 bg-sky-50 font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500";
+                select.innerHTML = `<option value="">-- Em hãy chọn đáp án --</option>` +
+                    q.options.map(opt => `<option value="${opt}" ${saved?.userAnswer === opt ? "selected" : ""}>${opt}</option>`).join("");
+                if (saved?.status) select.disabled = true;
+                area.appendChild(select);
+            } else if (q.type === "essay") {
+                const textarea = document.createElement("textarea");
+                textarea.id = "essay-answer";
+                textarea.rows = 4;
+                textarea.placeholder = "Em hãy tự viết câu trả lời của mình vào đây nhé...";
+                textarea.className = "w-full p-4 rounded-2xl border-2 border-slate-300 focus:border-sky-500 focus:ring-2 focus:ring-sky-200 font-medium text-slate-800 outline-none";
+                textarea.value = saved?.userAnswer || "";
+                area.appendChild(textarea);
+            }
+
+            // Nếu câu hỏi đã được trả lời trước đó, hiển thị lại phản hồi
+            if (saved?.status) {
+                btnCheck.classList.add("hidden");
+                btnRetry.classList.remove("hidden");
+                showFeedbackUI(q, saved.status === "correct", saved.status);
+            }
+
+            // Cập nhật trạng thái nút Trước / Tiếp
+            document.getElementById("btn-prev").disabled = currentIndex === 0;
+            document.getElementById("btn-prev").classList.toggle("opacity-50", currentIndex === 0);
+            document.getElementById("btn-next").disabled = currentIndex === activeList.length - 1;
+            document.getElementById("btn-next").classList.toggle("opacity-50", currentIndex === activeList.length - 1);
+        }
+
+        // Hiển thị phản hồi đúng/sai & giải thích
+        function showFeedbackUI(q, isCorrect) {
+            const feedback = document.getElementById("q-feedback");
+            feedback.classList.remove("hidden");
+
+            const labels = ["A", "B", "C", "D"];
+            let answerText = "";
+            if (q.type === "mcq") {
+                answerText = `${labels[q.answer]}. ${q.options[q.answer]}`;
+            } else if (q.type === "dropdown") {
+                answerText = q.answer;
+            } else {
+                answerText = q.sampleAnswer || "Em hãy so sánh bài làm với kiến thức đã học trên lớp nhé!";
+            }
+
+            if (isCorrect) {
+                feedback.className = "mt-6 p-4 sm:p-5 rounded-2xl border-2 bg-green-50 border-green-400 text-green-800";
+                feedback.innerHTML = `
+                    <div class="font-bold text-lg text-green-700 mb-1">
+                        <i class="fa-solid fa-circle-check mr-1"></i> Chính xác! Em làm tốt lắm!
+                    </div>
+                    <div class="text-sm sm:text-base mt-2">
+                        <span class="font-bold">Đáp án / Gợi ý:</span> ${answerText.replace(/\n/g, "<br>")}
+                    </div>
+                    ${q.explanation ? `<div class="text-sm mt-1"><span class="font-bold">Giải thích:</span> ${q.explanation}</div>` : ""}
+                `;
+            } else {
+                feedback.className = "mt-6 p-4 sm:p-5 rounded-2xl border-2 bg-red-50 border-red-400 text-red-800";
+                feedback.innerHTML = `
+                    <div class="font-bold text-lg text-red-600 mb-1">
+                        <i class="fa-solid fa-circle-xmark mr-1"></i> ${q.type === 'essay' ? 'Em cố gắng lên!' : 'Chưa chính xác! Em hãy thử ôn lại nhé!'}
+                    </div>
+                    <div class="text-sm sm:text-base mt-2">
+                        <span class="font-bold">Đáp án / Gợi ý:</span> ${answerText.replace(/\n/g, "<br>")}
+                    </div>
+                    ${q.explanation ? `<div class="text-sm mt-1"><span class="font-bold">Giải thích:</span> ${q.explanation}</div>` : ""}
+                `;
+            }
+        }
+
+        // Kiểm tra đáp án
+        function checkAnswer() {
+            const qId = activeList[currentIndex];
+            const q = QUESTIONS.find(item => item.id === qId);
+
+            if (q.type === "essay") {
+                const text = document.getElementById("essay-answer").value.trim();
+                const feedback = document.getElementById("q-feedback");
+                feedback.className = "mt-6 p-4 sm:p-5 rounded-2xl border-2 bg-sky-50 border-sky-300 text-slate-800";
+                feedback.innerHTML = `
+                    <div class="font-bold text-sky-700 mb-1"><i class="fa-solid fa-lightbulb text-yellow-500 mr-1"></i> Gợi ý đáp án mẫu để em so sánh:</div>
+                    <div class="text-sm sm:text-base">${(q.sampleAnswer || "Em hãy xem lại bài làm và đối chiếu với kiến thức nhân hóa / từ loại đã học nhé.").replace(/\n/g, "<br>")}</div>
+                    <div class="text-xs font-bold text-orange-600 mt-3">Sau khi so sánh, em hãy bấm nút tự đánh giá bên dưới nhé!</div>
+                `;
+                feedback.classList.remove("hidden");
+                document.getElementById("q-self-eval").classList.remove("hidden");
+                // Lưu tạm câu trả lời
+                progress[qId] = { ...(progress[qId] || {}), userAnswer: text };
+                saveProgress();
+                return;
+            }
+
+            let userAns = null;
+            let isCorrect = false;
+
+            if (q.type === "mcq") {
+                const selected = document.querySelector('input[name="mcq-option"]:checked');
+                if (!selected) {
+                    showToast("Em hãy chọn một đáp án trước khi kiểm tra nhé!");
+                    return;
+                }
+                userAns = parseInt(selected.value, 10);
+                isCorrect = userAns === q.answer;
+            } else if (q.type === "dropdown") {
+                const val = document.getElementById("dropdown-answer").value;
+                if (!val) {
+                    showToast("Em hãy chọn một từ trong danh sách trước khi kiểm tra nhé!");
+                    return;
+                }
+                userAns = val;
+                isCorrect = val === q.answer;
+            }
+
+            // Lưu trạng thái duy nhất (không cộng trùng)
+            progress[qId] = {
+                status: isCorrect ? "correct" : "wrong",
+                userAnswer: userAns
+            };
+            saveProgress();
+            updateQuizHeaderStats();
+            renderQuestionGrid();
+            renderCurrentQuestion();
+        }
+
+        // Tự đánh giá cho câu Tự luận / Trả lời ngắn
+        function selfEvaluate(isMastered) {
+            const qId = activeList[currentIndex];
+            const text = document.getElementById("essay-answer")?.value || "";
+            progress[qId] = {
+                status: isMastered ? "correct" : "wrong",
+                userAnswer: text
+            };
+            saveProgress();
+            updateQuizHeaderStats();
+            renderQuestionGrid();
+            document.getElementById("q-self-eval").classList.add("hidden");
+            document.getElementById("btn-check").classList.add("hidden");
+            document.getElementById("btn-retry").classList.remove("hidden");
+            const q = QUESTIONS.find(item => item.id === qId);
+            showFeedbackUI(q, isMastered);
+        }
+
+        // Làm lại câu hiện tại
+        function retryCurrentQuestion() {
+            const qId = activeList[currentIndex];
+            delete progress[qId];
+            saveProgress();
+            updateQuizHeaderStats();
+            renderQuestionGrid();
+            renderCurrentQuestion();
+        }
+
+        // Chuyển câu trước / sau
+        function prevQuestion() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderQuestionGrid();
+                renderCurrentQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (currentIndex < activeList.length - 1) {
+                currentIndex++;
+                renderQuestionGrid();
+                renderCurrentQuestion();
+            }
+        }
+
+        // Modal đặt lại tiến độ
+        function openResetModal() {
+            document.getElementById("reset-modal").classList.remove("hidden");
+        }
+        function closeResetModal() {
+            document.getElementById("reset-modal").classList.add("hidden");
+        }
+        function confirmResetProgress() {
+            progress = {};
+            saveProgress();
+            closeResetModal();
+            updateHomeStats();
+            showToast("Đã đặt lại toàn bộ tiến độ!");
+        }
+
+        // Khởi tạo ứng dụng
+        window.onload = function () {
+            loadProgress();
+            updateHomeStats();
+        };
+    </script>
+</body>
+</html>
